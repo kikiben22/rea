@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" width="320" height="100">
+  <defs>
+    <!-- Fond dégradé sombre -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#080c18"/>
+      <stop offset="100%" stop-color="#0d1226"/>
+    </linearGradient>
+
+    <!-- Glow cyan pour l'icône -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Glow texte REA -->
+    <filter id="glowText" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Anneau pulsant -->
+    <radialGradient id="ringGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#00bfff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00bfff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ── Fond ── -->
+  <rect width="320" height="100" rx="16" fill="url(#bg)"/>
+
+  <!-- Bordure subtile -->
+  <rect width="320" height="100" rx="16" fill="none"
+        stroke="#00bfff" stroke-width="1" stroke-opacity="0.15"/>
+
+  <!-- ── Cercle halo derrière l'icône ── -->
+  <circle cx="50" cy="50" r="38" fill="url(#ringGrad)"/>
+  <circle cx="50" cy="50" r="32"
+          fill="none" stroke="#00bfff" stroke-width="1.2" stroke-opacity="0.30"/>
+  <circle cx="50" cy="50" r="38"
+          fill="none" stroke="#00bfff" stroke-width="0.8" stroke-opacity="0.14"/>
+
+  <!-- ── Icône : Téléphone + Cœur + ECG ── -->
+  <g filter="url(#glow)" stroke="#00bfff" fill="none"
+     stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Cadre téléphone -->
+    <rect x="28" y="11" width="24" height="38" rx="4.5"
+          stroke-width="1.8"/>
+
+    <!-- Encoche haut -->
+    <rect x="34.5" y="14.5" width="11" height="1.8" rx="0.9"
+          fill="#00bfff" fill-opacity="0.65" stroke="none"/>
+
+    <!-- Barre home bas -->
+    <rect x="36.5" y="44.5" width="7" height="1.4" rx="0.7"
+          fill="#00bfff" fill-opacity="0.5" stroke="none"/>
+
+    <!-- Cœur centré (cx=40, cy=30) -->
+    <path d="M40 37.5
+             C39 36.5 28.5 31 28.5 24.5
+             C28.5 20.5 32 18 35.5 19.5
+             C37.5 20.5 38.8 22.5 40 24.5
+             C41.2 22.5 42.5 20.5 44.5 19.5
+             C48 18 51.5 20.5 51.5 24.5
+             C51.5 31 41 36.5 40 37.5 Z"
+          stroke-width="1.7"/>
+
+    <!-- Ligne ECG -->
+    <polyline points="29,30 33,30 35,23 37.5,38 39.5,22.5 41.5,30 51,30"
+              stroke-width="1.6"/>
+  </g>
+
+  <!-- ── Séparateur vertical ── -->
+  <line x1="92" y1="20" x2="92" y2="80"
+        stroke="#00bfff" stroke-width="1" stroke-opacity="0.20"/>
+
+  <!-- ── Texte REA MONITOR ── -->
+
+  <!-- REA — grand, blanc, bold, lettres espacées -->
+  <text x="108" y="55"
+        font-family="'Segoe UI', 'Arial Black', sans-serif"
+        font-weight="900"
+        font-size="36"
+        letter-spacing="5"
+        fill="white"
+        filter="url(#glowText)">REA</text>
+
+  <!-- MONITOR — plus petit, cyan, lighter, très espacé -->
+  <text x="110" y="72"
+        font-family="'Segoe UI', Arial, sans-serif"
+        font-weight="400"
+        font-size="13.5"
+        letter-spacing="7.5"
+        fill="#00bfff"
+        fill-opacity="0.85">MONITOR</text>
+
+  <!-- Sous-titre -->
+  <text x="110" y="86"
+        font-family="'Segoe UI', Arial, sans-serif"
+        font-weight="300"
+        font-size="8"
+        letter-spacing="1.2"
+        fill="#4a6a8a">Système Intelligent de Réanimation</text>
+
+</svg>

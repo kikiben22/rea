@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: rea-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - rea_mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: rea_system
+
+  backend:
+    build: ./backend
+    container_name: rea-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/rea_system
+      JWT_SECRET: your_production_secret_here
+      ML_SERVICE_URL: http://ml-service:8000
+      NODE_ENV: production
+    depends_on:
+      - mongodb
+      - ml-service
+
+  ml-service:
+    build: ./ml-service
+    container_name: rea-ml
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - rea_ml_models:/app/models
+
+  frontend:
+    build: ./frontend
+    container_name: rea-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api
+      REACT_APP_WS_URL: http://localhost:5000
+
+  # Serveur DHCP — attribution automatique d'IP aux équipements REA
+  # IMPORTANT : network_mode: host nécessite Linux (pas Windows Docker Desktop)
+  dhcp-server:
+    build: ./dhcp_server
+    container_name: rea-dhcp
+    restart: unless-stopped
+    network_mode: host          # Requis pour recevoir les broadcasts DHCP
+    cap_add:
+      - NET_ADMIN               # Permission réseau bas niveau
+    volumes:
+      - ./dhcp_server:/app      # Montage pour persistance leases.json
+    environment:
+      - PYTHONUNBUFFERED=1
+    # L'API REST écoute sur le port 6700 de l'hôte (via host network)
+
+volumes:
+  rea_mongo_data:
+  rea_ml_models:
