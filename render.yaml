@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: rea-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install --production
+    startCommand: node src/server.js
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 365d
+      - key: NB_LITS
+        value: "15"
+      - key: DEVICE_API_KEY
+        value: REA2024
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
